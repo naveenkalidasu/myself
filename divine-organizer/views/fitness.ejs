@@ -1,0 +1,293 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Fitness & Health</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-success text-white">
+                    <h3><i class="fas fa-weight me-2"></i>Body Metrics</h3>
+                </div>
+                <div class="card-body">
+                    <form id="fitnessForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="currentWeight" class="form-label">Current Weight (kg)</label>
+                                <input type="number" class="form-control" id="currentWeight" value="68" step="0.1">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="targetWeight" class="form-label">Target Weight (kg)</label>
+                                <input type="number" class="form-control" id="targetWeight" value="75" step="0.1">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="height" class="form-label">Height (cm)</label>
+                            <input type="number" class="form-control" id="height" value="175" step="0.1">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">BMI</label>
+                            <div class="form-control" id="bmiValue">
+                                <strong>22.2</strong> (Normal weight)
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-success" id="saveMetrics">
+                                <i class="fas fa-save me-1"></i>Save Metrics
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3><i class="fas fa-dumbbell me-2"></i>Gym Schedule</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Exercises</th>
+                                    <th>Completed</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Monday</td>
+                                    <td>Chest & Triceps</td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td>Tuesday</td>
+                                    <td>Back & Biceps</td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td>Wednesday</td>
+                                    <td>Legs & Shoulders</td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Thursday</td>
+                                    <td>Rest/Cardio</td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td>Friday</td>
+                                    <td>Chest & Back</td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Saturday</td>
+                                    <td>Arms & Shoulders</td>
+                                    <td><input class="form-check-input" type="checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday</td>
+                                    <td>Rest</td>
+                                    <td><input class="form-check-input" type="checkbox" checked></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="button" class="btn btn-info btn-sm">
+                        <i class="fas fa-plus me-1"></i>Add Exercise
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-glass-whiskey me-2"></i>Water Intake</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <h4><span id="waterConsumed">5</span> / 8 glasses</h4>
+                        <div class="progress mb-3" style="height: 20px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 62.5%;" 
+                                 aria-valuenow="5" aria-valuemin="0" aria-valuemax="8">62.5%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="water-intake-tracker">
+                        <% for (let i = 1; i <= 8; i++) { %>
+                            <div class="water-glass <%= i <= 5 ? 'filled' : '' %>" data-glass="<%= i %>">
+                                <div class="water-fill" style="height: <%= i <= 5 ? '100%' : '0%' %>"></div>
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="button" class="btn btn-primary" id="addWater">
+                            <i class="fas fa-plus me-1"></i>Add Glass of Water
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetWater">
+                            <i class="fas fa-redo me-1"></i>Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-header bg-warning text-white">
+                    <h3><i class="fas fa-bed me-2"></i>Sleep Tracker</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="sleepHours" class="form-label">Last Night's Sleep (hours)</label>
+                            <input type="number" class="form-control" id="sleepHours" value="7.5" step="0.1" min="0" max="24">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="sleepQuality" class="form-label">Sleep Quality</label>
+                            <select class="form-select" id="sleepQuality">
+                                <option value="Poor">Poor</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Good" selected>Good</option>
+                                <option value="Excellent">Excellent</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Weekly Sleep Average: 6.8 hours</label>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 68%;" 
+                                 aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-warning" id="logSleep">
+                            <i class="fas fa-save me-1"></i>Log Sleep
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Water intake tracker
+        const waterGlasses = document.querySelectorAll('.water-glass');
+        const waterConsumed = document.getElementById('waterConsumed');
+        const progressBar = document.querySelector('.progress-bar');
+        
+        waterGlasses.forEach(glass => {
+            glass.addEventListener('click', function() {
+                const glassNum = parseInt(this.getAttribute('data-glass'));
+                const currentGlasses = parseInt(waterConsumed.textContent);
+                
+                if (this.classList.contains('filled')) {
+                    // Remove water
+                    for (let i = 8; i >= glassNum; i--) {
+                        waterGlasses[i-1].classList.remove('filled');
+                        waterGlasses[i-1].querySelector('.water-fill').style.height = '0%';
+                    }
+                    waterConsumed.textContent = glassNum - 1;
+                } else {
+                    // Add water
+                    for (let i = 1; i <= glassNum; i++) {
+                        waterGlasses[i-1].classList.add('filled');
+                        waterGlasses[i-1].querySelector('.water-fill').style.height = '100%';
+                    }
+                    waterConsumed.textContent = glassNum;
+                }
+                
+                // Update progress bar
+                const percentage = (parseInt(waterConsumed.textContent) / 8) * 100;
+                progressBar.style.width = percentage + '%';
+                progressBar.textContent = percentage + '%';
+                progressBar.setAttribute('aria-valuenow', parseInt(waterConsumed.textContent));
+            });
+        });
+        
+        // Add water button
+        document.getElementById('addWater').addEventListener('click', function() {
+            const currentGlasses = parseInt(waterConsumed.textContent);
+            if (currentGlasses < 8) {
+                waterGlasses[currentGlasses].classList.add('filled');
+                waterGlasses[currentGlasses].querySelector('.water-fill').style.height = '100%';
+                waterConsumed.textContent = currentGlasses + 1;
+                
+                // Update progress bar
+                const percentage = ((currentGlasses + 1) / 8) * 100;
+                progressBar.style.width = percentage + '%';
+                progressBar.textContent = percentage + '%';
+                progressBar.setAttribute('aria-valuenow', currentGlasses + 1);
+            }
+        });
+        
+        // Reset water button
+        document.getElementById('resetWater').addEventListener('click', function() {
+            waterGlasses.forEach(glass => {
+                glass.classList.remove('filled');
+                glass.querySelector('.water-fill').style.height = '0%';
+            });
+            waterConsumed.textContent = '0';
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+            progressBar.setAttribute('aria-valuenow', 0);
+        });
+        
+        // Calculate BMI
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('currentWeight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // convert cm to m
+            
+            if (weight && height) {
+                const bmi = weight / (height * height);
+                const bmiValue = document.getElementById('bmiValue');
+                
+                let category = '';
+                if (bmi < 18.5) category = 'Underweight';
+                else if (bmi < 25) category = 'Normal weight';
+                else if (bmi < 30) category = 'Overweight';
+                else category = 'Obese';
+                
+                bmiValue.innerHTML = `<strong>${bmi.toFixed(1)}</strong> (${category})`;
+            }
+        }
+        
+        // Add event listeners for BMI calculation
+        document.getElementById('currentWeight').addEventListener('input', calculateBMI);
+        document.getElementById('height').addEventListener('input', calculateBMI);
+        
+        // Save metrics
+        document.getElementById('saveMetrics').addEventListener('click', function() {
+            this.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check me-1"></i> Saved!';
+                this.className = 'btn btn-success';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-save me-1"></i> Save Metrics';
+                    this.className = 'btn btn-success';
+                    this.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Log sleep
+        document.getElementById('logSleep').addEventListener('click', function() {
+            alert('Sleep logged successfully! (This would save to database in full version)');
+        });
+        
+        // Initialize BMI calculation
+        calculateBMI();
+    });
+</script>
+
+<%- include('partials/footer') %>

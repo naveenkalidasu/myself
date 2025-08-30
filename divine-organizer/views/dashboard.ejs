@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Welcome, <%= user.fullName %>!</h1>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-graduation-cap fa-3x mb-3 text-primary"></i>
+                    <h5 class="card-title">Education & Career</h5>
+                    <p class="card-text">Manage your academic progress and career goals</p>
+                    <a href="/education" class="btn btn-primary mt-2">Go to Education</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-dumbbell fa-3x mb-3 text-success"></i>
+                    <h5 class="card-title">Fitness & Health</h5>
+                    <p class="card-text">Track your fitness journey and health metrics</p>
+                    <a href="/fitness" class="btn btn-success mt-2">Go to Fitness</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-pray fa-3x mb-3 text-warning"></i>
+                    <h5 class="card-title">Spiritual & Devotional</h5>
+                    <p class="card-text">Record your spiritual practices and progress</p>
+                    <a href="/spiritual" class="btn btn-warning mt-2">Go to Spiritual</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-money-bill-wave fa-3x mb-3 text-info"></i>
+                    <h5 class="card-title">Finance & Growth</h5>
+                    <p class="card-text">Manage your finances and personal growth</p>
+                    <a href="/finance" class="btn btn-info mt-2">Go to Finance</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-bullseye fa-3x mb-3 text-danger"></i>
+                    <h5 class="card-title">Goals Dashboard</h5>
+                    <p class="card-text">Track progress on all your important goals</p>
+                    <a href="/goals" class="btn btn-danger mt-2">Go to Goals</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-user-circle fa-3x mb-3 text-secondary"></i>
+                    <h5 class="card-title">Profile</h5>
+                    <p class="card-text">Update your personal information</p>
+                    <a href="/profile" class="btn btn-secondary mt-2">Go to Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

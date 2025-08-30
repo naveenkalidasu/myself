@@ -1,0 +1,271 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Goals Dashboard</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-briefcase me-2"></i>Placement Goal</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Target Package</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="placementTarget" value="18-24 LPA">
+                            <button class="btn btn-outline-primary" type="button" id="updatePlacement">
+                                Update
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="placementProgress" class="form-label">Progress (%)</label>
+                        <input type="range" class="form-range" id="placementProgress" min="0" max="100" value="35">
+                        <div class="d-flex justify-content-between">
+                            <small>0%</small>
+                            <small><span id="placementProgressValue">35</span>%</small>
+                            <small>100%</small>
+                        </div>
+                    </div>
+                    
+                    <div class="progress mb-3" style="height: 30px;">
+                        <div class="progress-bar" role="progressbar" style="width: 35%;" 
+                             aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                            Preparation: 35%
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <h6>Action Steps:</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="step1">
+                            <label class="form-check-label" for="step1">Complete 100+ LeetCode problems</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="step2">
+                            <label class="form-check-label" for="step2">Build 3+ projects</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="step3">
+                            <label class="form-check-label" for="step3">Master System Design</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="step4">
+                            <label class="form-check-label" for="step4">Practice mock interviews</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow mb-4">
+                <div class="card-header bg-success text-white">
+                    <h3><i class="fas fa-dumbbell me-2"></i>Fitness Goal</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="currentWeight" class="form-label">Current Weight (kg)</label>
+                            <input type="number" class="form-control" id="currentWeight" value="68" step="0.1">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="targetWeight" class="form-label">Target Weight (kg)</label>
+                            <input type="number" class="form-control" id="targetWeight" value="75" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="fitnessDeadline" class="form-label">Target Date</label>
+                        <input type="date" class="form-control" id="fitnessDeadline" value="2023-12-31">
+                    </div>
+                    
+                    <div class="progress mb-3" style="height: 30px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 45%;" 
+                             aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                            45% Progress (7kg gained)
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-success" id="updateFitness">
+                            <i class="fas fa-save me-1"></i>Update Fitness Goal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h3><i class="fas fa-graduation-cap me-2"></i>Academic Goal</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="currentCGPA" class="form-label">Current CGPA</label>
+                            <input type="number" class="form-control" id="currentCGPA" value="8.7" step="0.01" min="0" max="10">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="targetCGPA" class="form-label">Target CGPA</label>
+                            <input type="number" class="form-control" id="targetCGPA" value="9.2" step="0.01" min="0" max="10">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="semester" class="form-label">Current Semester</label>
+                        <select class="form-select" id="semester">
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6" selected>6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                    
+                    <div class="progress mb-3" style="height: 30px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 78%;" 
+                             aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                            78% Progress (8.7/9.2)
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-warning" id="updateAcademic">
+                            <i class="fas fa-save me-1"></i>Update Academic Goal
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3><i class="fas fa-medal me-2"></i>Personal Development</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="wakeUpTime" class="form-label">Wake Up Time Goal</label>
+                        <input type="time" class="form-control" id="wakeUpTime" value="05:00">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Habit Tracker</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="habit1" checked>
+                            <label class="form-check-label" for="habit1">
+                                Wake up at 5 AM 
+                                <span class="badge bg-success ms-2">7-day streak</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="habit2" checked>
+                            <label class="form-check-label" for="habit2">
+                                Exercise daily
+                                <span class="badge bg-success ms-2">5-day streak</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="habit3">
+                            <label class="form-check-label" for="habit3">
+                                Read 30 minutes
+                                <span class="badge bg-secondary ms-2">Start tomorrow</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="habit4" checked>
+                            <label class="form-check-label" for="habit4">
+                                No junk food
+                                <span class="badge bg-success ms-2">3-day streak</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%;" 
+                             aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            Daily Habits: 75%
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-info" id="updatePersonal">
+                            <i class="fas fa-save me-1"></i>Update Personal Goals
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h3><i class="fas fa-heart me-2"></i>108-Day Sankalp Progress</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h2 class="display-4">27</h2>
+                    <p class="lead">Days Completed</p>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-danger" role="progressbar" style="width: 25%;" 
+                             aria-valuenow="27" aria-valuemin="0" aria-valuemax="108">
+                            25% Complete
+                        </div>
+                    </div>
+                    <p class="text-muted">Started: April 15, 2023</p>
+                    <button class="btn btn-outline-danger">
+                        <i class="fas fa-plus me-1"></i>Mark Today Complete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Placement progress slider
+        const placementProgress = document.getElementById('placementProgress');
+        const placementProgressValue = document.getElementById('placementProgressValue');
+        
+        placementProgress.addEventListener('input', function() {
+            placementProgressValue.textContent = this.value;
+            document.querySelector('.progress-bar').style.width = this.value + '%';
+            document.querySelector('.progress-bar').textContent = 'Preparation: ' + this.value + '%';
+        });
+        
+        // Update buttons
+        document.getElementById('updatePlacement').addEventListener('click', function() {
+            alert('Placement goal updated! (This would save to database in full version)');
+        });
+        
+        document.getElementById('updateFitness').addEventListener('click', function() {
+            alert('Fitness goal updated! (This would save to database in full version)');
+        });
+        
+        document.getElementById('updateAcademic').addEventListener('click', function() {
+            alert('Academic goal updated! (This would save to database in full version)');
+        });
+        
+        document.getElementById('updatePersonal').addEventListener('click', function() {
+            alert('Personal goals updated! (This would save to database in full version)');
+        });
+        
+        // Habit tracker
+        const habits = document.querySelectorAll('.form-check-input');
+        habits.forEach(habit => {
+            habit.addEventListener('change', function() {
+                const badge = this.nextElementSibling.querySelector('.badge');
+                if (this.checked) {
+                    badge.textContent = 'Today completed';
+                    badge.className = 'badge bg-success ms-2';
+                } else {
+                    badge.textContent = 'Start tomorrow';
+                    badge.className = 'badge bg-secondary ms-2';
+                }
+            });
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,198 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Spiritual & Devotional</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-warning text-white">
+                    <h3><i class="fas fa-book me-2"></i>Hanuman Chalisa</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h2 class="display-4"><%= spiritual ? spiritual.hanumanChalisaCount || 0 : 0 %></h2>
+                    <p class="lead">Total Recitations</p>
+                    <form action="/spiritual/increment-chalisa" method="POST">
+                        <button type="submit" class="btn btn-warning btn-lg">
+                            <i class="fas fa-plus me-1"></i> Add Recitation
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card shadow mb-4">
+                <div class="card-header bg-success text-white">
+                    <h3><i class="fas fa-calendar me-2"></i>108-Day Sankalp</h3>
+                </div>
+                <div class="card-body">
+                    <% if (spiritual && spiritual.sankalpProgress) { %>
+                        <div class="text-center mb-3">
+                            <h3>Day <%= spiritual.sankalpProgress.currentDay %> of 108</h3>
+                            <div class="progress mb-3" style="height: 25px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: <%= (spiritual.sankalpProgress.currentDay/108)*100 %>%;" 
+                                     aria-valuenow="<%= spiritual.sankalpProgress.currentDay %>" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="108">
+                                    <%= Math.round((spiritual.sankalpProgress.currentDay/108)*100) %>% Complete
+                                </div>
+                            </div>
+                            <p class="text-muted">
+                                Started on: <%= spiritual.sankalpProgress.startDate.toLocaleDateString() %><br>
+                                <% if (spiritual.sankalpProgress.completed) { %>
+                                    Completed on: <%= spiritual.sankalpProgress.endDate.toLocaleDateString() %>
+                                <% } else { %>
+                                    Ends on: <%= spiritual.sankalpProgress.endDate.toLocaleDateString() %>
+                                <% } %>
+                            </p>
+                        </div>
+                        
+                        <% if (!spiritual.sankalpProgress.completed) { %>
+                            <form action="/spiritual/mark-sankalp" method="POST">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-check me-1"></i>Mark Today Complete
+                                    </button>
+                                </div>
+                            </form>
+                        <% } %>
+                    <% } else { %>
+                        <div class="text-center">
+                            <p>Start your 108-day spiritual commitment</p>
+                            <form action="/spiritual/start-sankalp" method="POST">
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-play me-1"></i>Start New Sankalp
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3><i class="fas fa-pray me-2"></i>Japa Mala</h3>
+                </div>
+                <div class="card-body text-center">
+                    <div class="japa-mala mb-3">
+                        <% 
+                        const japaCount = spiritual && spiritual.japaMala ? spiritual.japaMala.completedCount : 0;
+                        for (let i = 1; i <= 108; i++) { %>
+                            <div class="bead <%= i <= japaCount ? 'completed' : '' %>" 
+                                 data-bead="<%= i %>"><%= i %></div>
+                            <% if (i % 27 === 0) { %><br><% } %>
+                        <% } %>
+                    </div>
+                    
+                    <form action="/spiritual/japa" method="POST" class="mb-3">
+                        <div class="input-group">
+                            <input type="number" class="form-control" name="count" placeholder="Number of beads" min="1" max="108" required>
+                            <button type="submit" class="btn btn-info">Add Count</button>
+                        </div>
+                    </form>
+                    
+                    <p class="mb-0">
+                        Completed: <%= japaCount %> / 108
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-heart me-2"></i>Blessings Journal</h3>
+                </div>
+                <div class="card-body">
+                    <form action="/spiritual/blessing" method="POST">
+                        <div class="mb-3">
+                            <label for="blessing" class="form-label">Today Hanuman blessed me with...</label>
+                            <textarea class="form-control" id="blessing" name="blessing" rows="3" placeholder="Share your blessing experience" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Record Blessing</button>
+                        </div>
+                    </form>
+                    
+                    <% if (spiritual && spiritual.blessings && spiritual.blessings.length > 0) { %>
+                        <hr>
+                        <h5>Recent Blessings</h5>
+                        <div class="blessings-list" style="max-height: 200px; overflow-y: auto;">
+                            <% spiritual.blessings.slice(-5).reverse().forEach(blessing => { %>
+                                <div class="card mb-2">
+                                    <div class="card-body p-2">
+                                        <p class="mb-0"><%= blessing.description %></p>
+                                        <small class="text-muted"><%= blessing.date.toLocaleDateString() %></small>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <p class="text-muted text-center mt-3">No blessings recorded yet.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .japa-mala {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        max-height: 200px;
+        overflow-y: auto;
+        padding: 10px;
+    }
+    
+    .bead {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .bead.completed {
+        background-color: #0dcaf0;
+        color: white;
+        border-color: #0dcaf0;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Japa Mala beads interaction
+        const beads = document.querySelectorAll('.bead');
+        beads.forEach(bead => {
+            bead.addEventListener('click', function() {
+                const beadNum = parseInt(this.getAttribute('data-bead'));
+                
+                // Create a form and submit it
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/spiritual/japa';
+                
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'count';
+                input.value = beadNum;
+                
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+            });
+        });
+    });
+</script>
+
+<%- include('partials/header') %>

@@ -1,0 +1,341 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Education & Career</h1>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-graduation-cap me-2"></i>Academic Information</h3>
+                </div>
+                <div class="card-body">
+                    <form id="educationForm">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="collegeName" class="form-label">College Name</label>
+                                <input type="text" class="form-control" id="collegeName" value="Your College Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="rollNumber" class="form-label">Roll Number</label>
+                                <input type="text" class="form-control" id="rollNumber" value="Your Roll Number">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="branch" class="form-label">Branch</label>
+                                <input type="text" class="form-control" id="branch" value="B.Tech CSE">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="year" class="form-label">Year & Semester</label>
+                                <select class="form-select" id="year">
+                                    <option value="1">1st Year - 1st Sem</option>
+                                    <option value="2">1st Year - 2nd Sem</option>
+                                    <option value="3">2nd Year - 1st Sem</option>
+                                    <option value="4">2nd Year - 2nd Sem</option>
+                                    <option value="5">3rd Year - 1st Sem</option>
+                                    <option value="6" selected>3rd Year - 2nd Sem</option>
+                                    <option value="7">4th Year - 1st Sem</option>
+                                    <option value="8">4th Year - 2nd Sem</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="currentCGPA" class="form-label">Current CGPA</label>
+                                <input type="number" class="form-control" id="currentCGPA" value="8.7" step="0.01" min="0" max="10">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="targetCGPA" class="form-label">Target CGPA</label>
+                                <input type="number" class="form-control" id="targetCGPA" value="9.2" step="0.01" min="0" max="10">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="attendance" class="form-label">Overall Attendance (%)</label>
+                                <input type="number" class="form-control" id="attendance" value="85" min="0" max="100">
+                                <div class="progress mt-2" style="height: 10px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 85%;" 
+                                         aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="placementGoal" class="form-label">Placement Goal</label>
+                                <input type="text" class="form-control" id="placementGoal" value="18-24 LPA">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Skills</label>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillCoding" checked>
+                                        <label class="form-check-label" for="skillCoding">Coding</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillAI" checked>
+                                        <label class="form-check-label" for="skillAI">AI</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillML" checked>
+                                        <label class="form-check-label" for="skillML">ML</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillFlutter">
+                                        <label class="form-check-label" for="skillFlutter">Flutter</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillWeb">
+                                        <label class="form-check-label" for="skillWeb">Web Development</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillDB">
+                                        <label class="form-check-label" for="skillDB">Database</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="skillCloud">
+                                        <label class="form-check-label" for="skillCloud">Cloud Computing</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Subject Marks</label>
+                            <div id="marksContainer">
+                                <div class="card mb-3">
+                                    <div class="card-header bg-light">
+                                        <h6 class="mb-0">Current Semester Subjects</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Subject</th>
+                                                        <th>Credits</th>
+                                                        <th>Mid Term</th>
+                                                        <th>Final Term</th>
+                                                        <th>Attendance</th>
+                                                        <th>Grade</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Artificial Intelligence</td>
+                                                        <td>4</td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="85" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="78" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="88" min="0" max="100"></td>
+                                                        <td>A</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Machine Learning</td>
+                                                        <td>4</td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="92" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="89" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="95" min="0" max="100"></td>
+                                                        <td>A+</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Data Structures</td>
+                                                        <td>3</td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="76" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="82" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="79" min="0" max="100"></td>
+                                                        <td>B+</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Database Systems</td>
+                                                        <td>3</td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="88" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="91" min="0" max="100"></td>
+                                                        <td><input type="number" class="form-control form-control-sm" value="92" min="0" max="100"></td>
+                                                        <td>A</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Upload Marksheets/Certificates</label>
+                            <div class="border rounded p-3">
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" id="marksheetUpload" accept="image/*,.pdf">
+                                    <div class="form-text">Upload images or PDFs of your marksheets, certificates, or achievements</div>
+                                </div>
+                                
+                                <div class="uploaded-files">
+                                    <h6>Uploaded Documents:</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <div class="upload-thumbnail">
+                                            <img src="https://via.placeholder.com/100x130/4e73df/ffffff?text=Sem+5" class="img-thumbnail" style="width: 100px; height: 130px;">
+                                            <div class="text-center small mt-1">Sem 5 Marks</div>
+                                        </div>
+                                        <div class="upload-thumbnail">
+                                            <img src="https://via.placeholder.com/100x130/1cc88a/ffffff?text=Cert" class="img-thumbnail" style="width: 100px; height: 130px;">
+                                            <div class="text-center small mt-1">AI Certificate</div>
+                                        </div>
+                                        <div class="upload-thumbnail">
+                                            <div class="add-more d-flex align-items-center justify-content-center bg-light border rounded" style="width: 100px; height: 130px;">
+                                                <i class="fas fa-plus fa-2x text-muted"></i>
+                                            </div>
+                                            <div class="text-center small mt-1">Add More</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Coding Practice Progress</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6 class="card-title">LeetCode</h6>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Problems Solved:</span>
+                                                <strong>75/150</strong>
+                                            </div>
+                                            <div class="progress mt-2">
+                                                <div class="progress-bar" role="progressbar" style="width: 50%;" 
+                                                     aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Codeforces</h6>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Problems Solved:</span>
+                                                <strong>45/100</strong>
+                                            </div>
+                                            <div class="progress mt-2">
+                                                <div class="progress-bar bg-success" role="progressbar" style="width: 45%;" 
+                                                     aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">45%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary" id="saveEducation">
+                                <i class="fas fa-save me-1"></i>Save Education Data
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Update attendance progress bar
+        const attendanceInput = document.getElementById('attendance');
+        attendanceInput.addEventListener('input', function() {
+            const progressBar = this.nextElementSibling.querySelector('.progress-bar');
+            progressBar.style.width = this.value + '%';
+            progressBar.setAttribute('aria-valuenow', this.value);
+            
+            // Change color based on attendance percentage
+            if (this.value >= 75) {
+                progressBar.className = 'progress-bar bg-success';
+            } else if (this.value >= 65) {
+                progressBar.className = 'progress-bar bg-warning';
+            } else {
+                progressBar.className = 'progress-bar bg-danger';
+            }
+        });
+        
+        // Calculate CGPA based on subject marks
+        const markInputs = document.querySelectorAll('input[type="number"]');
+        markInputs.forEach(input => {
+            input.addEventListener('input', calculateCGPA);
+        });
+        
+        function calculateCGPA() {
+            // This is a simplified calculation for demonstration
+            // In a real application, you would calculate based on actual grade points
+            const currentCGPA = document.getElementById('currentCGPA');
+            const targetCGPA = document.getElementById('targetCGPA');
+            
+            // Simulate CGPA calculation
+            const progress = (parseFloat(currentCGPA.value) / parseFloat(targetCGPA.value)) * 100;
+            document.querySelector('.progress-bar').style.width = Math.min(progress, 100) + '%';
+        }
+        
+        // File upload preview
+        const fileUpload = document.getElementById('marksheetUpload');
+        fileUpload.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Create a new thumbnail for the uploaded file
+                    const newThumbnail = document.createElement('div');
+                    newThumbnail.className = 'upload-thumbnail';
+                    newThumbnail.innerHTML = `
+                        <img src="${e.target.result}" class="img-thumbnail" style="width: 100px; height: 130px;">
+                        <div class="text-center small mt-1">New Upload</div>
+                    `;
+                    
+                    // Insert before the "Add More" thumbnail
+                    const addMore = document.querySelector('.add-more').closest('.upload-thumbnail');
+                    addMore.parentNode.insertBefore(newThumbnail, addMore);
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+        
+        // Save education data
+        document.getElementById('saveEducation').addEventListener('click', function() {
+            // Show saving animation
+            this.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...';
+            this.disabled = true;
+            
+            // Simulate save operation
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-check me-1"></i> Saved Successfully!';
+                this.className = 'btn btn-success';
+                
+                // Revert after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-save me-1"></i> Save Education Data';
+                    this.className = 'btn btn-primary';
+                    this.disabled = false;
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Initialize calculations
+        calculateCGPA();
+    });
+</script>
+
+<%- include('partials/footer') %>
